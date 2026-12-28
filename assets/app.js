@@ -10,7 +10,7 @@ rq:["تقدير سعر في 10 ثواني","Price estimate in 10 seconds"],rqd:[
 f1:["الصنف","Variety"],f2:["الكمية (كجم)","Quantity (kg)"],f3:["التغليف","Packaging"],f4:["ميناء الوصول","Destination port"],est:["الإجمالي التقديري","Estimated total"],rqb:["أضف للسلة وكمّل الطلب","Add to basket & continue"],
 cey:["الكتالوج","Catalog"],ch:["الأصناف والمواصفات","Products & specifications"],sample:["الأسعار استرشادية (FOB جدة) وتتغير حسب الموسم والكمية، وتحويل العملات تقريبي. الصور توضيحية.","Prices are indicative (FOB Jeddah) and vary by season and volume; currency conversion is approximate. Photos are illustrative."],
 pkey:["التعبئة","Packaging"],pkh:["تعبئة لكل قناة بيع","Packing for every sales channel"],pkl:["من الكرتون الجملة للعلب الفاخرة بعلامتك. كل العبوات مطابقة لاشتراطات الملصق في بلد الوصول.","From bulk cartons to premium boxes under your brand, all labelled to your market's rules."],
-cap2:["عذوق النخيل قبل الحصاد","Date bunches before harvest"],oey:["المنشأ","Origin"],oh:["من واحات المدينة المنورة","From the oases of Madinah"],
+cap2:["ساحة المسجد النبوي، المدينة المنورة","The Prophet's Mosque, Madinah"],hcap:["عذوق التمر قبل الحصاد","Date bunches before harvest"],oey:["المنشأ","Origin"],oh:["من واحات المدينة المنورة","From the oases of Madinah"],
 ol:["منطقة المدينة المنورة من أعرق مناطق زراعة النخيل في الجزيرة العربية، وتنتج أكثر من 213 ألف طن تمور سنوياً. نشتري من مزارع ومصانع معتمدة في الواحات دي ونوثّق مصدر كل دفعة.","The Madinah region is one of Arabia's oldest date-growing areas, producing over 213,000 tonnes a year. We buy from certified farms and packers in these oases and record the source of every lot."],
 mey:["متطلبات الاستيراد","Import requirements"],mh:["إيه اللي محتاجه عشان تستورد؟","What you need to import"],ml:["اختار بلدك وشوف التسجيلات والمستندات واشتراطات الملصق وميناء الوصول ومدة الشحن.","Pick your country to see registrations, documents, labelling, port and transit time."],
 sey:["الموسم","Season"],sh:["خطط طلبك على الموسم","Plan your order around the season"],sl:["الحصاد في المدينة من يوليو لأكتوبر، والتمور متاحة طول السنة من التخزين المبرد. أعلى طلب قبل رمضان.","Madinah harvest runs July to October; cold-stored dates are available all year. Demand peaks before Ramadan."],
@@ -28,7 +28,7 @@ const TRUST=[["i-doc",["شهادة منشأ","Certificate of origin"]],["i-leaf"
 const P=[
 {id:"ajwa",img:"ajwa.jpg",cat:"premium",p:16,n:["عجوة المدينة","Madinah Ajwa"],b:["الأكثر طلباً","Best seller"],d:["أشهر تمور المدينة، داكن وطري، الأول للهدايا ورمضان.","Madinah's signature date, dark and soft, the first choice for gifting and Ramadan."],
  s:{grade:["ممتاز (Premium)","Premium"],size:["90–110 حبة/كجم","90–110 pcs/kg"],moist:["18–22%","18–22%"],tex:["طري","Soft"],color:["أسود داكن","Deep black"],moq:["500 كجم","500 kg"],packs:["bulk5","box1","gift","pl"]}},
-{id:"safawi",img:"bowl.jpg",cat:"bulk",p:7.5,n:["صفاوي (كلمي)","Safawi (Kalmi)"],b:["الهند","India"],d:["معروف في الهند باسم «كلمي». طويل وداكن ومناسب للجملة والتجزئة.","Known in India as Kalmi. Long and dark, suited to bulk and retail."],
+{id:"safawi",img:"safawi.jpg",cat:"bulk",p:7.5,n:["صفاوي (كلمي)","Safawi (Kalmi)"],b:["الهند","India"],d:["معروف في الهند باسم «كلمي». طويل وداكن ومناسب للجملة والتجزئة.","Known in India as Kalmi. Long and dark, suited to bulk and retail."],
  s:{grade:["درجة أولى (Grade A)","Grade A"],size:["70–90 حبة/كجم","70–90 pcs/kg"],moist:["16–20%","16–20%"],tex:["نصف جاف","Semi-dry"],color:["بني داكن","Dark brown"],moq:["1 طن","1 t"],packs:["bulk10","bulk5","box1","pl"]}},
 {id:"sukkari",img:"sukkari.jpg",cat:"bulk",p:6.5,n:["سكري","Sukkari"],b:["سعر منافس","Value"],d:["ذهبي وحلو جداً، مطلوب في السوبر ماركت بسعر منافس.","Golden and very sweet, a supermarket favourite at a competitive price."],
  s:{grade:["درجة أولى (Grade A)","Grade A"],size:["60–80 حبة/كجم","60–80 pcs/kg"],moist:["17–22%","17–22%"],tex:["طري","Soft"],color:["ذهبي","Golden"],moq:["1 طن","1 t"],packs:["bulk10","bulk5","box1","pl"]}},
@@ -42,7 +42,7 @@ const PK=[
 {id:"bulk5",img:"pack-bulk5.jpg",a:.15,n:["كرتون جملة 5 كجم","Bulk carton 5 kg"],d:["للتجزئة السائبة والفنادق","Loose retail and hotels"],m:["الحد الأدنى 500 كجم","MOQ 500 kg"]},
 {id:"box1",img:"pack-retail.jpg",a:.8,n:["علبة تجزئة 1 كجم","Retail box 1 kg"],d:["جاهزة لأرفف السوبر ماركت","Supermarket shelf-ready"],m:["الحد الأدنى 2,000 علبة","MOQ 2,000 boxes"]},
 {id:"gift",img:"pack-gift.jpg",a:2.5,n:["علبة هدايا 500 جم","Gift box 500 g"],d:["لرمضان والهدايا والشركات","Ramadan, gifting, corporate"],m:["الحد الأدنى 200 علبة","MOQ 200 boxes"]},
-{id:"pl",img:"bowl.jpg",a:.6,n:["علامة خاصة","Private label"],d:["بعلامتك ولغتك وملصق بلدك","Your brand, language and label"],m:["الحد الأدنى 5 أطنان","MOQ 5 t"]}];
+{id:"pl",img:"ajwa.jpg",a:.6,n:["علامة خاصة","Private label"],d:["بعلامتك ولغتك وملصق بلدك","Your brand, language and label"],m:["الحد الأدنى 5 أطنان","MOQ 5 t"]}];
 const PORTS=[{id:"nsa",n:["نافا شيفا، الهند","Nhava Sheva, India"],f:.45,d:"12–14"},{id:"mun",n:["موندرا، الهند","Mundra, India"],f:.42,d:"10–12"},{id:"khi",n:["كراتشي، باكستان","Karachi, Pakistan"],f:.4,d:"8–10"},{id:"ctg",n:["شيتاغونغ، بنجلاديش","Chittagong, Bangladesh"],f:.55,d:"18–22"},{id:"pkl",n:["بورت كلانج، ماليزيا","Port Klang, Malaysia"],f:.6,d:"14–18"},{id:"jkt",n:["تانجونج بريوك، إندونيسيا","Tanjung Priok, Indonesia"],f:.65,d:"18–22"},{id:"lgw",n:["لندن جيتواي، بريطانيا","London Gateway, UK"],f:1.1,d:"20–25"}];
 const AREAS=[[["قباء","Quba"],["جنوب المدينة، أشهر مزارع العجوة","South Madinah, famed for Ajwa"]],[["العوالي","Al-Awali"],["مزارع قديمة جنوب شرق المدينة","Historic farms south-east of the city"]],[["خيبر","Khaybar"],["واحة كبيرة شمال المدينة","A large oasis north of Madinah"]],[["العُلا","AlUla"],["واحات نخيل في شمال المنطقة","Palm oases in the region's north"]]];
 const STEPS=[["farm",["الشراء من المزرعة","Sourcing"],["نختار الدفعة من مزارع ومصانع معتمدة ونسجل مصدرها.","We select lots from certified farms and packers and record their source."]],
@@ -248,4 +248,8 @@ $("db").addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r)
 $("df").addEventListener("click",e=>{if(e.target.id==="send"){sent();st.basket=[];st.notes="";save();badge();catalog()}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeAll();nav.classList.remove("open")}});
 all();
+if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll("section .head,.grid>*,.packs>*,.mosaic,.areas,.steps>*,.comp,.season,.trace .wrap>*,.faq,.band .wrap").forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--d",(i%3)*80+"ms");io.observe(el)});
+}
 }
