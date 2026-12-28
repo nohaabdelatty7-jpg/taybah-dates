@@ -38,11 +38,11 @@ const P=[
  s:{grade:["درجة ثانية (Grade B)","Grade B"],size:["100–130 حبة/كجم","100–130 pcs/kg"],moist:["14–18%","14–18%"],tex:["نصف جاف","Semi-dry"],color:["بني","Brown"],moq:["2 طن","2 t"],packs:["bulk10","bulk5"]}}];
 const CATS=[["all",["الكل","All"]],["premium",["فاخر","Premium"]],["bulk",["جملة","Bulk"]]];
 const PK=[
-{id:"bulk10",a:0,n:["كرتون جملة 10 كجم","Bulk carton 10 kg"],d:["للموزعين ومحلات الجملة","For distributors and wholesale"],m:["الحد الأدنى 1 طن","MOQ 1 t"]},
-{id:"bulk5",a:.15,n:["كرتون جملة 5 كجم","Bulk carton 5 kg"],d:["للتجزئة السائبة والفنادق","Loose retail and hotels"],m:["الحد الأدنى 500 كجم","MOQ 500 kg"]},
-{id:"box1",a:.8,n:["علبة تجزئة 1 كجم","Retail box 1 kg"],d:["جاهزة لأرفف السوبر ماركت","Supermarket shelf-ready"],m:["الحد الأدنى 2,000 علبة","MOQ 2,000 boxes"]},
-{id:"gift",a:2.5,n:["علبة هدايا 500 جم","Gift box 500 g"],d:["لرمضان والهدايا والشركات","Ramadan, gifting, corporate"],m:["الحد الأدنى 200 علبة","MOQ 200 boxes"]},
-{id:"pl",a:.6,n:["علامة خاصة","Private label"],d:["بعلامتك ولغتك وملصق بلدك","Your brand, language and label"],m:["الحد الأدنى 5 أطنان","MOQ 5 t"]}];
+{id:"bulk10",img:"pack-bulk10.jpg",a:0,n:["كرتون جملة 10 كجم","Bulk carton 10 kg"],d:["للموزعين ومحلات الجملة","For distributors and wholesale"],m:["الحد الأدنى 1 طن","MOQ 1 t"]},
+{id:"bulk5",img:"pack-bulk5.jpg",a:.15,n:["كرتون جملة 5 كجم","Bulk carton 5 kg"],d:["للتجزئة السائبة والفنادق","Loose retail and hotels"],m:["الحد الأدنى 500 كجم","MOQ 500 kg"]},
+{id:"box1",img:"pack-retail.jpg",a:.8,n:["علبة تجزئة 1 كجم","Retail box 1 kg"],d:["جاهزة لأرفف السوبر ماركت","Supermarket shelf-ready"],m:["الحد الأدنى 2,000 علبة","MOQ 2,000 boxes"]},
+{id:"gift",img:"pack-gift.jpg",a:2.5,n:["علبة هدايا 500 جم","Gift box 500 g"],d:["لرمضان والهدايا والشركات","Ramadan, gifting, corporate"],m:["الحد الأدنى 200 علبة","MOQ 200 boxes"]},
+{id:"pl",img:"bowl.jpg",a:.6,n:["علامة خاصة","Private label"],d:["بعلامتك ولغتك وملصق بلدك","Your brand, language and label"],m:["الحد الأدنى 5 أطنان","MOQ 5 t"]}];
 const PORTS=[{id:"nsa",n:["نافا شيفا، الهند","Nhava Sheva, India"],f:.45,d:"12–14"},{id:"mun",n:["موندرا، الهند","Mundra, India"],f:.42,d:"10–12"},{id:"khi",n:["كراتشي، باكستان","Karachi, Pakistan"],f:.4,d:"8–10"},{id:"ctg",n:["شيتاغونغ، بنجلاديش","Chittagong, Bangladesh"],f:.55,d:"18–22"},{id:"pkl",n:["بورت كلانج، ماليزيا","Port Klang, Malaysia"],f:.6,d:"14–18"},{id:"jkt",n:["تانجونج بريوك، إندونيسيا","Tanjung Priok, Indonesia"],f:.65,d:"18–22"},{id:"lgw",n:["لندن جيتواي، بريطانيا","London Gateway, UK"],f:1.1,d:"20–25"}];
 const AREAS=[[["قباء","Quba"],["جنوب المدينة، أشهر مزارع العجوة","South Madinah, famed for Ajwa"]],[["العوالي","Al-Awali"],["مزارع قديمة جنوب شرق المدينة","Historic farms south-east of the city"]],[["خيبر","Khaybar"],["واحة كبيرة شمال المدينة","A large oasis north of Madinah"]],[["العُلا","AlUla"],["واحات نخيل في شمال المنطقة","Palm oases in the region's north"]]];
 const STEPS=[["farm",["الشراء من المزرعة","Sourcing"],["نختار الدفعة من مزارع ومصانع معتمدة ونسجل مصدرها.","We select lots from certified farms and packers and record their source."]],
@@ -123,20 +123,10 @@ function statics(){
   $("steps").innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="simg"><img src="img/${s[0]}.jpg" alt="" loading="lazy"><span class="n">${i+1}</span></div><h3>${s[1][L()]}</h3><p>${s[2][L()]}</p></div>`).join("");
   $("faqs").innerHTML=FAQ.map(q=>`<details class="q"><summary>${q[0][L()]}</summary><p>${q[1][L()]}</p></details>`).join("");
   $("flinks").innerHTML=P.slice(0,4).map(p=>`<li><a href="#catalog">${p.n[L()]}</a></li>`).join("");
-  $("packs").innerHTML=PK.map((k,i)=>`<div class="pack">${packArt(i)}<b>${k.n[L()]}</b><span>${k.d[L()]}</span><b class="m">${k.m[L()]}</b></div>`).join("");
+  $("packs").innerHTML=PK.map(k=>`<div class="pack"><div class="pkimg"><img src="img/${k.img}" alt="${k.n[1]}" loading="lazy">${k.id==="pl"?`<span class="yb">${L()?"Your brand here":"علامتك هنا"}</span>`:""}</div><div class="pkb"><b>${k.n[L()]}</b><span>${k.d[L()]}</span><b class="m">${k.m[L()]}</b></div></div>`).join("");
   $("rv").innerHTML=P.map(p=>`<option value="${p.id}">${p.n[L()]}</option>`).join("");$("rv").value=st.rv||"safawi";
   $("rp").innerHTML=PORTS.map(p=>`<option value="${p.id}">${p.n[L()]}</option>`).join("");$("rp").value=st.port;
   $("yr").textContent=new Date().getFullYear();
-}
-function packArt(i){
-  const c=["#c9a66b","#d6b97f","#14301f","#6b3a1f","#e3b960"][i];
-  const shapes=[
-   `<path d="M30 40h100v46H30z" fill="${c}"/><path d="M30 40l12-14h76l12 14z" fill="#e2c995"/><rect x="62" y="54" width="36" height="14" rx="2" fill="#fffdf7"/>`,
-   `<path d="M40 46h80v40H40z" fill="${c}"/><path d="M40 46l10-12h60l10 12z" fill="#ead6a8"/><rect x="66" y="58" width="28" height="12" rx="2" fill="#fffdf7"/>`,
-   `<rect x="50" y="22" width="60" height="66" rx="6" fill="${c}"/><rect x="58" y="34" width="44" height="30" rx="4" fill="#3b1f10"/><ellipse cx="72" cy="49" rx="6" ry="9" fill="#8a4e28"/><ellipse cx="88" cy="49" rx="6" ry="9" fill="#8a4e28"/><rect x="62" y="72" width="36" height="6" rx="3" fill="#e3b960"/>`,
-   `<rect x="32" y="38" width="96" height="48" rx="8" fill="${c}"/><rect x="32" y="38" width="96" height="14" rx="6" fill="#8a4e28"/><path d="M80 38v48" stroke="#e3b960" stroke-width="5"/><path d="M68 30q12 10 12 8 0 2 12-8" fill="none" stroke="#e3b960" stroke-width="4"/>`,
-   `<path d="M36 42h88v44H36z" fill="#fffdf7" stroke="${c}" stroke-width="3" stroke-dasharray="6 5"/><text x="80" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#6b3a1f" font-family="sans-serif">YOUR BRAND</text>`];
-  return `<svg class="art" viewBox="0 0 160 100" aria-hidden="true">${shapes[i]}</svg>`;
 }
 function catalog(){
   $("filters").innerHTML=CATS.map(([id,n])=>`<button class="chip" data-cat="${id}" aria-pressed="${st.cat===id}">${n[L()]}</button>`).join("");
