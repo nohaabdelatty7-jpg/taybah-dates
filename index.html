@@ -4,264 +4,534 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>طيبة لتصدير التمور</title>
-<meta name="claude:search" content="Prototype of a bilingual Arabic/English B2B export platform for Madinah dates. Buyers browse varieties, build an instant FOB/CIF price quote by destination port, packaging and quantity, send a quote request, and look up a batch's origin. Green and gold storefront with a route map hero, like an export marketplace or wholesale catalog.">
+<meta name="claude:search" content="Bilingual Arabic/English B2B export website for Madinah dates. Importers browse and filter varieties, build an instant FOB/CIF quote by port, packaging and volume, request a quote, verify a carton's origin by code, and read export FAQs. Deep palm green, ivory and gold corporate storefront, like a wholesale export catalog.">
+<meta name="description" content="Taybah Dates — premium Madinah dates exported directly from origin to importers in India, Malaysia, Indonesia, Bangladesh and Pakistan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#10140f);--ink:light-dark(#1b211a,#efeadd);--mute:light-dark(#5d6559,#a9ad9f);--green:#1f3d2b;--deep:light-dark(#1f3d2b,#0b1a11);--brown:light-dark(#6b3a1f,#c98a5a);--gold:#d9a441;--card:light-dark(#fff,#182019);--line:light-dark(#e6dfcf,#2b3529)}
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f0,#0d1510);--alt:light-dark(#f2ecdf,#121d16);--ink:light-dark(#16211a,#ece6d6);--mute:light-dark(#5b665e,#9fa89f);
+--green:#14301f;--green2:#1d4a30;--gold:#c9973a;--gold2:#e3b960;--brown:light-dark(#6b3a1f,#d19a6a);
+--card:light-dark(#ffffff,#16221a);--line:light-dark(#e5dccb,#26342b);--shadow:0 1px 2px #0000000d,0 8px 30px -12px #14301f33}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.1;margin:0 0 .4em}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px}
-a{color:inherit}
-.wrap{max-width:1240px;margin:auto;padding:0 20px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;margin:0 0 .45em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
 button,input,select,textarea{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:700}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{background:var(--gold);color:#1b1408}.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
-nav{background:var(--deep);color:#f4ecd8;position:sticky;top:0;z-index:5}
-nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
-.logo{font-family:"Reem Kufi";font-size:24px;font-weight:700;display:flex;gap:8px;align-items:center}
-.logo small{font-family:Tajawal;font-size:13px;opacity:.75;font-weight:400}
-nav .links{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
-nav .links a{text-decoration:none;opacity:.9}
-.hero{background:var(--deep);color:#f4ecd8;padding:36px 0 0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center}
-.hero p{font-size:18px;max-width:34em;opacity:.9}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 30px}
-.stats b{display:block;font-family:"Reem Kufi";font-size:30px;color:var(--gold)}
-.stats span{font-size:14px;opacity:.8}
-.map{width:100%;height:auto;display:block}
-section{padding:56px 0}
-.lead{color:var(--mute);max-width:40em;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.card svg{width:100%;height:120px;border-radius:12px;background:light-dark(#f3ead6,#222b21)}
-.price{font-family:"Reem Kufi";font-size:24px;color:var(--brown)}
-.price small{font-family:Tajawal;font-size:14px;color:var(--mute)}
-.tag{display:inline-block;font-size:13px;background:light-dark(#efe5cd,#2a3326);border-radius:99px;padding:2px 10px;margin-inline-end:4px}
-.note{font-size:13px;color:var(--mute)}
-.quote{background:var(--brown);color:#fff6ea}
-:root[data-theme=dark] .quote,.quote{--f:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .quote{background:#3a2112}}
-:root[data-theme=dark] .quote{background:#3a2112}
-.qgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
-input,select,textarea{min-height:46px;border-radius:10px;border:1px solid #0000;padding:8px 12px;background:#fffaf0;color:#1b211a}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:600;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.gold{background:var(--gold);color:#1a1307}.gold:hover{background:var(--gold2)}
+.line{background:transparent;color:inherit;border:1.5px solid currentColor}
+.dark{background:var(--green);color:#f3ecda}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:600;font-size:15px;margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.lead{color:var(--mute);font-size:18px;max-width:38em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.head .lead{margin:0}
+
+/* top bar + nav */
+.top{background:#0c1d13;color:#cfc6ae;font-size:14px}
+.top .wrap{display:flex;gap:22px;min-height:38px;align-items:center;flex-wrap:wrap}
+.top span{display:inline-flex;gap:6px;align-items:center}
+.top .sp{margin-inline-start:auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{font-family:"Reem Kufi",sans-serif;font-size:27px;line-height:1;color:var(--green)}
+:root[data-theme=dark] .logo b{color:var(--gold2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo b{color:var(--gold2)}}
+.logo small{display:block;font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:.02em}
+.menu{display:flex;gap:26px;margin-inline-start:auto;font-weight:500;font-size:15.5px}
+.menu a{opacity:.85;padding:6px 0;border-bottom:2px solid transparent}.menu a:hover{opacity:1;border-color:var(--gold)}
+.lang{min-height:42px;padding:0 16px;font-size:15px}
+.mb{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:none}
+.mb span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+nav.open .mb span:nth-child(1){transform:translateY(7px) rotate(45deg)}nav.open .mb span:nth-child(2){opacity:0}nav.open .mb span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mq{display:none}
+
+/* hero */
+.hero{background:var(--green);color:#f3ecda;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 30%,#2a6a43 0,transparent 70%);opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 0}
+.hero h1{color:#fff}.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .lead{color:#d8d0bb}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff26;margin-top:8px}
+.kpis div{padding:22px 0 30px;padding-inline-end:16px}
+.kpis div+div{border-inline-start:1px solid #ffffff26;padding-inline-start:20px}
+.kpis b{display:block;direction:ltr;unicode-bidi:isolate;font-size:clamp(28px,3vw,36px);color:var(--gold2);font-weight:700;line-height:1.1}
+.kpis span{font-size:14px;color:#c9c1aa}
+.art{align-self:end;width:100%;height:auto;display:block}
+
+/* trust strip */
+.trust{background:var(--alt);border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center;padding-block:22px;color:var(--mute);font-weight:500;font-size:15px}
+.trust div{display:flex;gap:10px;align-items:center}
+.ic{width:22px;height:22px;flex:none;color:var(--gold)}
+
+section{padding:96px 0}
+.alt{background:var(--alt)}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.feat .ic{width:44px;height:44px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--gold) 16%,transparent);margin-bottom:18px}
+.feat p{color:var(--mute);margin:0;font-size:15.5px}
+
+/* catalog */
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--green);color:#f3ecda;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s}
+.prod:hover{transform:translateY(-3px)}
+.prod svg{display:block;width:100%;height:auto}
+.prod .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--brown)}
+.prod p{color:var(--mute);margin:0;font-size:15px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13.5px;border-block:1px solid var(--line);padding:12px 0;margin:4px 0}
+.specs span{display:block;color:var(--mute);font-size:12.5px}
+.prod .ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.price{font-size:24px;font-weight:700;color:var(--green)}
+:root[data-theme=dark] .price{color:var(--gold2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold2)}}
+.price small{font-size:13px;font-weight:400;color:var(--mute)}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:inherit;font-weight:600;cursor:pointer}
+.add:hover{background:var(--green);color:#f3ecda}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px}
+
+/* quote */
+.quote{background:var(--green);color:#f3ecda}
+.quote .lead{color:#cfc7b0}
+.qbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#0f2618;border:1px solid #ffffff1a;border-radius:24px;overflow:hidden}
+.form{padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:14.5px;color:#d9d1bb}
+input,select,textarea{min-height:50px;border-radius:12px;border:1px solid #ffffff24;padding:10px 14px;background:#17331f;color:#fff}
+input::placeholder,textarea::placeholder{color:#a9b3a5}
+select option{color:#111}
 .full{grid-column:1/-1}
-.seg{display:flex;gap:8px}.seg button{flex:1;background:#ffffff22;color:inherit}.seg button[aria-pressed=true]{background:var(--gold);color:#1b1408}
-.result{background:#00000030;border-radius:16px;padding:22px}
-.result .total{font-family:"Reem Kufi";font-size:clamp(34px,5vw,48px);color:var(--gold);line-height:1}
-.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff22;font-size:15px}
-.bar{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--gold)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:s}
-.steps div{padding:18px;border-inline-start:3px solid var(--gold)}
-.steps b{display:block;font-family:"Reem Kufi";font-size:19px;margin-bottom:4px}
-.trace{background:var(--green);color:#f4ecd8}
-.trace form{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.trace input{flex:1 1 220px}
-.tcard{background:#ffffff14;border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.tcard span{display:block;font-size:13px;opacity:.75}
-.markets{display:grid;gap:10px}
-.mk{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:12px;align-items:center}
-.mk .b{height:14px;border-radius:99px;background:var(--gold)}
-footer{background:var(--deep);color:#d9d2bf;padding:34px 0;font-size:15px}
-footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
-.dlg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-.dlg.on{display:flex}.dlg>div{background:var(--card);color:var(--ink);border-radius:18px;padding:24px;max-width:520px;width:100%}
-.dlg pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:10px;font-size:14px;max-height:40vh;overflow:auto}
-@media(max-width:860px){.hero .wrap,.qgrid{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.mk{grid-template-columns:100px minmax(0,1fr) 60px}}
-@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:6 6;animation:d 1.6s linear infinite}@keyframes d{to{stroke-dashoffset:-24}}}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#17331f;border:1px solid #ffffff24;border-radius:12px;padding:4px}
+.seg button{min-height:42px;border:0;border-radius:9px;background:transparent;color:#d9d1bb;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1307}
+.res{background:linear-gradient(160deg,#1d4a30,#143521);padding:36px;display:flex;flex-direction:column}
+.res .k{font-size:14px;color:#cfc7b0}
+.total{font-size:clamp(38px,5vw,54px);font-weight:700;color:var(--gold2);line-height:1.05;margin:6px 0}
+.perkg{color:#d9d1bb;font-size:15px}
+.bar{height:8px;border-radius:99px;background:#ffffff1f;margin:22px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold2);transition:width .3s}
+.dn{font-size:13.5px;color:#cfc7b0}
+.rows{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff1a;font-size:15px}
+.row b{font-weight:600}
+.res .note{color:#b9b29c;margin-top:auto;padding-top:18px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.step{padding:0 22px 0 0;position:relative}
+[dir=rtl] .step{padding:0 0 0 22px}
+.step .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold2);font-weight:700;font-size:19px;position:relative;z-index:1;margin-bottom:18px}
+.step::before{content:"";position:absolute;top:26px;inset-inline:52px 0;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px)}
+.step:last-child::before{display:none}
+.step p{color:var(--mute);font-size:15px;margin:0}
+
+/* trace */
+.trace .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.tform{display:flex;gap:10px;margin:24px 0 10px;flex-wrap:wrap}
+.tform input{flex:1 1 220px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-family:ui-monospace,monospace;letter-spacing:.06em}
+.hint{font-size:14px;color:var(--mute)}
+.hint button{background:none;border:0;color:var(--brown);font-weight:600;cursor:pointer;padding:4px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);position:relative}
+.cert .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:18px;margin-bottom:18px}
+.ok{display:inline-flex;gap:8px;align-items:center;background:#e3f1e6;color:#1d5a33;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
+:root[data-theme=dark] .ok{background:#1d3a26;color:#a6dcb3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{background:#1d3a26;color:#a6dcb3}}
+.bad{background:#f6e3df;color:#8a2d1c}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cg span{display:block;font-size:13px;color:var(--mute)}
+.cg b{font-weight:600}
+
+/* markets */
+.mkt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.map{width:100%;height:auto;border-radius:22px;display:block}
+.mlist{display:grid;gap:4px}
+.mi{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mi i{font-style:normal;color:var(--gold);font-weight:700}
+.mi small{display:block;color:var(--mute);font-size:13.5px}
+.mi .pt{font-size:13.5px;color:var(--mute);text-align:end}
+
+/* faq */
+.faq{max-width:860px;margin:auto}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:600;font-size:17.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--gold);line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:20px;margin:0}
+
+/* cta + footer */
+.band{background:linear-gradient(120deg,#6b3a1f,#8a4e28);color:#fff4e3;padding:64px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.band h2{margin:0 0 6px;color:#fff}.band p{margin:0;color:#f0dcc4}
+footer{background:#0c1d13;color:#bdb59e;padding:64px 0 28px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:36px}
+footer h4{color:#f3ecda;margin:0 0 14px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+footer a:hover{color:var(--gold2)}
+footer .logo b{color:var(--gold2)}
+.legal{border-top:1px solid #ffffff1a;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.wa{position:fixed;inset-inline-end:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px #000a;z-index:30}
+
+.dlg{position:fixed;inset:0;background:#0a120dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.dlg.on{display:flex}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:22px;padding:30px;max-width:540px;width:100%}
+.dlg pre{white-space:pre-wrap;background:var(--alt);padding:16px;border-radius:12px;font:14px/1.7 "IBM Plex Sans Arabic",sans-serif;max-height:42vh;overflow:auto}
+.dlg .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+@media(max-width:1020px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mb{display:flex}.lang{margin-inline-start:auto}
+.menu{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 20px;box-shadow:0 20px 30px -20px #0005;max-height:calc(100vh - 76px);overflow:auto}
+nav.open .menu{display:flex}.menu a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}.menu a:hover{border-color:var(--line)}
+.menu .mq{display:flex;margin-top:16px;border:0;color:#1a1307;opacity:1}}
+@media(max-width:860px){.hero .wrap,.qbox,.trace .wrap,.mkt{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:48px}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 0}.step:nth-child(2)::before{display:none}section{padding:72px 0}}
+@media(max-width:600px){body{font-size:16px}.wrap{padding:0 18px}nav .wrap{gap:10px;min-height:66px}html{scroll-padding-top:70px}.nq{display:none}.logo svg{width:36px;height:36px}.logo b{font-size:23px}.logo small{font-size:11px}.lang{padding:0 12px;min-height:44px}
+.menu{max-height:calc(100vh - 66px)}
+.hero .wrap{padding-top:36px;gap:24px}.cta{margin:24px 0 28px}.cta .btn{flex:1 1 100%}
+.kpis{grid-template-columns:minmax(0,1fr)}.kpis div,.kpis div+div{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-inline-start:0;border-top:1px solid #ffffff1f}.kpis div:first-child{border-top:0}.kpis b{font-size:26px;flex:none;min-width:5.2em}
+.art{max-width:420px;margin:auto}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;font-size:14px}
+section{padding:60px 0}.head{margin-bottom:24px}.lead{font-size:16.5px}
+.filters{width:100%}.chip{flex:1}
+.prod .bd{padding:18px}
+.qbox{border-radius:18px}.total{font-size:40px}
+.step{padding:0!important;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px}.step .n{grid-row:span 2;margin:0}.step h3{margin:4px 0 4px}
+.cert{padding:22px}.tform .btn{flex:1 1 100%}
+summary{font-size:16.5px;padding:18px 0}
+.band{padding:48px 0}.band .btn{width:100%}
+.wa{width:54px;height:54px;bottom:16px;inset-inline-end:16px}
+.dlg>div{padding:22px}.dlg .acts .btn{flex:1}
+.grid,.feats,.form,.cg{grid-template-columns:minmax(0,1fr)}.form,.res{padding:24px}.kpis div+div{padding-inline-start:12px}.top .hide{display:none}.steps{grid-template-columns:minmax(0,1fr)}.step::before{display:none}.fg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:no-preference){.route{stroke-dasharray:5 7;animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7"/></symbol>
+ <symbol id="i-ship" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 17l2 3h14l2-3M4 17h16l-2-6H6zM9 11V6h6v5M12 3v3"/></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 4.5l3 2 3-2M9 19.5l3-2 3 2"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+</svg>
+
+<div class="top"><div class="wrap">
+  <span><svg class="ic" style="width:16px;height:16px"><use href="#i-pin"/></svg><span data-t="loc">المدينة المنورة، المملكة العربية السعودية</span></span>
+  <span class="hide"><svg class="ic" style="width:16px;height:16px"><use href="#i-mail"/></svg>sales@taybahdates.com</span>
+  <span class="sp hide" data-t="hours">الأحد – الخميس · 9 ص – 6 م (توقيت السعودية)</span>
+</div></div>
+
 <nav><div class="wrap">
-  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V14" stroke="#d9a441" stroke-width="2.5"/><path d="M16 14C10 8 4 9 2 12c5-1 9 0 14 2zm0 0c6-6 12-5 14-2-5-1-9 0-14 2zm0 0c-2-7-7-10-10-10 3 3 6 6 10 10zm0 0c2-7 7-10 10-10-3 3-6 6-10 10z" fill="#d9a441"/><circle cx="13" cy="17" r="2" fill="#c98a5a"/><circle cx="19" cy="17" r="2" fill="#c98a5a"/></svg><span data-t="brand">طيبة</span> <small data-t="tag">تمور المدينة المنورة للتصدير</small></div>
-  <div class="links"><a href="#catalog" data-t="n1">الأصناف</a><a href="#quote" data-t="n2">عرض سعر</a><a href="#trace" data-t="n3">تتبع المنشأ</a><a href="#markets" data-t="n4">الأسواق</a></div>
-  <button class="ghost" id="lang" aria-label="Language">English</button>
+  <a class="logo" href="#top" aria-label="Taybah">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44V22a16 16 0 0132 0v22" fill="none" stroke="#c9973a" stroke-width="2.4"/><path d="M24 40V20" stroke="#1d4a30" stroke-width="2.6"/><path d="M24 20c-6-6-12-5-14-2 5-1 9 0 14 2zm0 0c6-6 12-5 14-2-5-1-9 0-14 2zm0 0c-2-7-6-10-10-10 3 3 6 6 10 10zm0 0c2-7 6-10 10-10-3 3-6 6-10 10z" fill="#1d4a30"/><circle cx="21" cy="24" r="2.3" fill="#8a4e28"/><circle cx="27" cy="24" r="2.3" fill="#8a4e28"/><circle cx="24" cy="27" r="2.3" fill="#6b3a1f"/></svg>
+    <div><b data-t="brand">طيبة</b><small data-t="tag">تمور المدينة المنورة · للتصدير</small></div>
+  </a>
+  <div class="menu" id="menu"><a href="#about" data-t="n0">لماذا طيبة</a><a href="#catalog" data-t="n1">الأصناف</a><a href="#process" data-t="n2">آلية التصدير</a><a href="#trace" data-t="n3">التحقق من المنشأ</a><a href="#markets" data-t="n4">الأسواق</a><a href="#faq" data-t="n5">الأسئلة الشائعة</a><a href="#quote" class="btn gold mq" data-t="nq">اطلب عرض سعر</a></div>
+  <button class="btn line lang" id="lang" aria-label="Switch language">English</button>
+  <a href="#quote" class="btn gold nq" style="min-height:44px" data-t="nq">اطلب عرض سعر</a>
+  <button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div>
-    <h1 data-t="h1">تمور المدينة المنورة، من المزرعة لمينائك مباشرة</h1>
-    <p data-t="hp">عجوة وصفاوي وسكري بشهادة منشأ وكود تتبع على كل كرتونة. جملة للمستوردين في الهند وباكستان وبنجلاديش وماليزيا وإندونيسيا.</p>
-    <div class="cta"><a href="#quote"><button class="btn" data-t="c1">احسب عرض سعر</button></a><a href="#catalog"><button class="ghost" data-t="c2">شوف الأصناف</button></a></div>
-    <div class="stats">
-      <div><b>1.94</b><span data-t="s1">مليار ريال صادرات تمور سعودية 2025</span></div>
-      <div><b>+25%</b><span data-t="s2">نمو الصادرات للهند 2025</span></div>
-      <div><b>125+</b><span data-t="s3">دولة مستوردة</span></div>
+    <div class="eyebrow" data-t="hey">مُصدِّر مباشر من المنشأ</div>
+    <h1><span data-t="h1a">تمور المدينة المنورة</span><br><em data-t="h1b">من المزرعة إلى مينائك</em></h1>
+    <p class="lead" data-t="hp">نورّد العجوة والصفاوي والسكري والعنبرة بالجملة للمستوردين وسلاسل التجزئة في جنوب وجنوب شرق آسيا، مع شهادة منشأ وكود تتبع على كل كرتونة.</p>
+    <div class="cta"><a href="#quote" class="btn gold" data-t="c1">احسب عرض سعر فوري</a><a href="#catalog" class="btn line" data-t="c2">تصفح الأصناف</a></div>
+    <div class="kpis">
+      <div><b data-t="k1v">1.94 مليار</b><span data-t="k1">ريال صادرات التمور السعودية 2025</span></div>
+      <div><b>+25%</b><span data-t="k2">نمو الصادرات إلى الهند 2025</span></div>
+      <div><b>125+</b><span data-t="k3">دولة تستورد التمور السعودية</span></div>
     </div>
   </div>
-  <svg class="map" viewBox="0 0 640 420" role="img" aria-label="Routes from Madinah to export markets">
-    <rect width="640" height="420" fill="#16301f"/>
-    <g fill="#244a32"><path d="M40 120q60-40 140-20t120 60 40 90-60 80-110 20-110-80-20-150z"/><path d="M330 150q50-30 110 0t60 70-40 60-90-10-40-120z"/><path d="M470 250q60-10 110 30t20 90-90 10-50-80z"/></g>
-    <g fill="none" stroke="#d9a441" stroke-width="2.2" class="route">
-      <path d="M150 210Q260 120 380 205"/><path d="M150 210Q250 110 345 160"/><path d="M150 210Q330 130 455 190"/><path d="M150 210Q360 230 520 290"/><path d="M150 210Q400 300 560 340"/><path d="M150 210Q120 100 200 60"/>
+  <svg class="art" viewBox="0 0 560 500" role="img" aria-label="Dates box beneath a Madinah arch and palms">
+    <defs>
+      <linearGradient id="dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4e28"/><stop offset="1" stop-color="#3b1f10"/></linearGradient>
+      <linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d9b6"/><stop offset="1" stop-color="#c9b48a"/></linearGradient>
+      <radialGradient id="sh" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M70 500V250a210 210 0 01420 0v250" fill="#1b4029" stroke="#c9973a" stroke-width="3"/>
+    <path d="M100 500V255a180 180 0 01360 0v245" fill="none" stroke="#c9973a" stroke-opacity=".35" stroke-width="1.5"/>
+    <g fill="#0f2a1a">
+      <path d="M150 420V200" stroke="#0f2a1a" stroke-width="9"/>
+      <path d="M150 200c-40-40-90-35-110-12 40-8 75 0 110 12zm0 0c40-40 90-35 110-12-40-8-75 0-110 12zm0 0c-15-45-50-70-80-70 25 20 50 45 80 70zm0 0c15-45 50-70 80-70-25 20-50 45-80 70zm0 0c-30-20-70-15-90 10 30-10 60-12 90-10zm0 0c30-20 70-15 90 10-30-10-60-12-90-10z"/>
+      <path d="M410 430V230" stroke="#0f2a1a" stroke-width="8"/>
+      <path d="M410 230c-35-35-80-30-98-10 35-7 65 0 98 10zm0 0c35-35 80-30 98-10-35-7-65 0-98 10zm0 0c-13-40-44-62-70-62 22 18 44 40 70 62zm0 0c13-40 44-62 70-62-22 18-44 40-70 62z"/>
     </g>
-    <g fill="#d9a441"><circle cx="380" cy="205" r="6"/><circle cx="345" cy="160" r="6"/><circle cx="455" cy="190" r="6"/><circle cx="520" cy="290" r="6"/><circle cx="560" cy="340" r="6"/><circle cx="200" cy="60" r="6"/></g>
-    <circle cx="150" cy="210" r="11" fill="#fff6ea" stroke="#d9a441" stroke-width="4"/>
-    <g font-family="Tajawal,sans-serif" font-size="17" fill="#f4ecd8" font-weight="700">
-      <text x="150" y="246" text-anchor="middle" data-t="m0">المدينة المنورة</text>
-      <text x="390" y="232" data-t="m1">مومباي</text><text x="300" y="148" data-t="m2">كراتشي</text><text x="465" y="180" data-t="m3">دكا</text>
-      <text x="470" y="318" data-t="m4">كوالالمبور</text><text x="540" y="372" data-t="m5">جاكرتا</text><text x="212" y="56" data-t="m6">لندن</text>
+    <g fill="#8a4e28"><circle cx="140" cy="215" r="7"/><circle cx="152" cy="222" r="7"/><circle cx="162" cy="213" r="7"/><circle cx="146" cy="230" r="7"/><circle cx="400" cy="244" r="6"/><circle cx="412" cy="250" r="6"/><circle cx="420" cy="241" r="6"/></g>
+    <ellipse cx="280" cy="478" rx="190" ry="18" fill="#000" opacity=".25"/>
+    <path d="M110 380h340l-24 96H134z" fill="url(#bx)"/>
+    <path d="M110 380h340v-14H110z" fill="#f4e9cf"/>
+    <rect x="232" y="410" width="96" height="38" rx="4" fill="#14301f"/>
+    <text x="280" y="436" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="22" fill="#e3b960">طيبة</text>
+    <g>
+      <g id="row">
+        <ellipse cx="150" cy="356" rx="20" ry="27" fill="url(#dt)"/><ellipse cx="150" cy="356" rx="20" ry="27" fill="url(#sh)"/>
+        <ellipse cx="196" cy="352" rx="20" ry="28" fill="url(#dt)"/><ellipse cx="196" cy="352" rx="20" ry="28" fill="url(#sh)"/>
+        <ellipse cx="242" cy="355" rx="20" ry="27" fill="url(#dt)"/><ellipse cx="242" cy="355" rx="20" ry="27" fill="url(#sh)"/>
+        <ellipse cx="288" cy="351" rx="20" ry="28" fill="url(#dt)"/><ellipse cx="288" cy="351" rx="20" ry="28" fill="url(#sh)"/>
+        <ellipse cx="334" cy="355" rx="20" ry="27" fill="url(#dt)"/><ellipse cx="334" cy="355" rx="20" ry="27" fill="url(#sh)"/>
+        <ellipse cx="380" cy="352" rx="20" ry="28" fill="url(#dt)"/><ellipse cx="380" cy="352" rx="20" ry="28" fill="url(#sh)"/>
+        <ellipse cx="420" cy="357" rx="18" ry="25" fill="url(#dt)"/><ellipse cx="420" cy="357" rx="18" ry="25" fill="url(#sh)"/>
+      </g>
+      <use href="#row" transform="translate(22 -26)" opacity=".9"/>
     </g>
-    <g transform="translate(60 330)" fill="#c98a5a"><path d="M0 30h60l-8 14H8z" fill="#f4ecd8"/><rect x="14" y="14" width="14" height="16"/><rect x="30" y="8" width="14" height="22" fill="#d9a441"/></g>
+    <g font-family="IBM Plex Sans Arabic,sans-serif" font-size="15" fill="#f3ecda">
+      <rect x="330" y="120" width="170" height="54" rx="12" fill="#0f2618" stroke="#c9973a" stroke-opacity=".5"/>
+      <text x="415" y="143" text-anchor="middle" fill="#e3b960" font-weight="700" data-t="artA">TB-AJ-2611</text>
+      <text x="415" y="163" text-anchor="middle" font-size="13" data-t="artB">منشأ موثّق · قباء</text>
+    </g>
   </svg>
 </div></header>
 
-<section id="catalog"><div class="wrap">
-  <h2 data-t="h2a">الأصناف المتاحة للتصدير</h2>
-  <p class="lead" data-t="la">كل الأصناف من مزارع منطقة المدينة المنورة، معبأة في مصانع معتمدة. الأسعار FOB جدة للكيلو، للجملة.</p>
+<div class="trust"><div class="wrap">
+  <div><svg class="ic"><use href="#i-doc"/></svg><span data-t="t1">شهادة منشأ من غرفة المدينة</span></div>
+  <div><svg class="ic"><use href="#i-leaf"/></svg><span data-t="t2">شهادة صحة نباتية</span></div>
+  <div><svg class="ic"><use href="#i-shield"/></svg><span data-t="t3">شهادة حلال</span></div>
+  <div><svg class="ic"><use href="#i-snow"/></svg><span data-t="t4">شحن مبرد 0–5°م</span></div>
+  <div><svg class="ic"><use href="#i-qr"/></svg><span data-t="t5">كود تتبع لكل كرتونة</span></div>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <div class="head"><div><div class="eyebrow" data-t="aey">لماذا طيبة</div><h2 data-t="ah">شريك تصدير تعتمد عليه</h2></div><p class="lead" data-t="al">نعمل مباشرة مع مصانع ومزارع معتمدة في منطقة المدينة المنورة، ونتولى الجودة والمستندات والشحن حتى ميناء الوصول.</p></div>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section id="catalog" class="alt"><div class="wrap">
+  <div class="head"><div><div class="eyebrow" data-t="cey">الكتالوج</div><h2 data-t="ch">الأصناف المتاحة للتصدير</h2></div><div class="filters" id="filters" role="group" aria-label="Filter"></div></div>
   <div class="grid" id="prods"></div>
-  <p class="note" data-t="sample">الأسعار في النسخة التجريبية أمثلة للعرض فقط.</p>
+  <p class="note" data-t="sample">الأسعار المعروضة استرشادية بالدولار للكيلو (FOB جدة) وتخضع للتأكيد حسب الموسم والكمية.</p>
 </div></section>
 
 <section id="quote" class="quote"><div class="wrap">
-  <h2 data-t="h2b">احسب عرض سعر مبدئي</h2>
-  <p class="lead" style="color:#f4e3cc" data-t="lb">اختار الصنف والكمية والتغليف وميناء الوصول، والسعر بيتحسب فوراً. الخصم بيزيد مع الكمية.</p>
-  <div class="qgrid">
+  <div class="head"><div><div class="eyebrow" data-t="qey">عرض سعر فوري</div><h2 data-t="qh" style="color:#fff">احسب تكلفة شحنتك</h2></div><p class="lead" data-t="ql">اختر الصنف والكمية والتغليف وميناء الوصول. يتم احتساب خصم الكمية والشحن والتأمين تلقائياً.</p></div>
+  <div class="qbox">
     <form class="form" id="qf">
       <label><span data-t="f1">الصنف</span><select id="variety"></select></label>
-      <label><span data-t="f2">الكمية (كجم)</span><input id="qty" type="number" min="100" step="100" value="2000"></label>
+      <label><span data-t="f2">الكمية (كجم)</span><input id="qty" type="number" min="100" step="100" value="2000" inputmode="numeric"></label>
       <label><span data-t="f3">التغليف</span><select id="pack"></select></label>
       <label><span data-t="f4">ميناء الوصول</span><select id="port"></select></label>
-      <div class="full"><span data-t="f5" style="font-weight:500;font-size:15px">شرط التسليم</span>
-        <div class="seg" style="margin-top:6px"><button type="button" id="fob" aria-pressed="false">FOB</button><button type="button" id="cif" aria-pressed="true">CIF</button></div></div>
+      <div class="full"><label style="margin-bottom:8px"><span data-t="f5">شرط التسليم</span></label>
+        <div class="seg"><button type="button" id="fob" aria-pressed="false">FOB · <span data-t="fobd">جدة</span></button><button type="button" id="cif" aria-pressed="true">CIF · <span data-t="cifd">ميناء الوصول</span></button></div></div>
       <label><span data-t="f6">اسم الشركة</span><input id="company" autocomplete="organization"></label>
-      <label><span data-t="f7">البريد أو واتساب</span><input id="contact"></label>
+      <label><span data-t="f7">البريد الإلكتروني أو واتساب</span><input id="contact"></label>
       <label class="full"><span data-t="f8">ملاحظات</span><textarea id="notes" rows="2"></textarea></label>
-      <div class="full"><button class="btn" type="submit" data-t="send">اطلب عرض السعر النهائي</button></div>
+      <div class="full"><button class="btn gold" type="submit" style="width:100%" data-t="send">إرسال طلب عرض السعر</button></div>
     </form>
-    <div class="result" aria-live="polite">
-      <div data-t="est" style="opacity:.85">الإجمالي التقديري</div>
+    <div class="res" aria-live="polite">
+      <div class="k" data-t="est">الإجمالي التقديري</div>
       <div class="total" id="total">—</div>
-      <div id="perkg" style="opacity:.85;margin-top:4px"></div>
-      <div class="bar"><i id="disc"></i></div><div class="note" style="color:#f4e3cc" id="dnote"></div>
-      <div id="rows" style="margin-top:12px"></div>
+      <div class="perkg" id="perkg"></div>
+      <div class="bar"><i id="disc"></i></div>
+      <div class="dn" id="dnote"></div>
+      <div class="rows" id="rows"></div>
+      <p class="note" data-t="qnote">تقدير مبدئي. يصدر عرض السعر النهائي خلال 24 ساعة عمل.</p>
     </div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2 data-t="h2c">إزاي بنشتغل</h2>
-  <div class="steps">
-    <div><b data-t="p1">طلب عرض سعر</b><span data-t="p1d">خلال 24 ساعة بنرد بالسعر وصور العينة.</span></div>
-    <div><b data-t="p2">عينة وتعاقد</b><span data-t="p2d">عينة بالبريد السريع، ثم عقد ودفعة مقدمة 30% أو اعتماد مستندي.</span></div>
-    <div><b data-t="p3">فحص وتعبئة</b><span data-t="p3d">فحص رطوبة وجودة، شهادة منشأ وصحة نباتية وحلال.</span></div>
-    <div><b data-t="p4">شحن مبرد</b><span data-t="p4d">حاوية مبردة من ميناء جدة الإسلامي مع تتبع للشحنة.</span></div>
-  </div>
+<section id="process"><div class="wrap">
+  <div class="head"><div><div class="eyebrow" data-t="pey">آلية التصدير</div><h2 data-t="ph">من الطلب إلى التسليم في أربع خطوات</h2></div><p class="lead" data-t="pl">مدة الشحن البحري من جدة إلى موانئ الهند 10–14 يوماً تقريباً.</p></div>
+  <div class="steps" id="steps"></div>
 </div></section>
 
-<section id="trace" class="trace"><div class="wrap">
-  <h2 data-t="h2d">تتبع منشأ الكرتونة</h2>
-  <p data-t="ld" style="max-width:40em;opacity:.9">كل كرتونة عليها كود. اكتب الكود وشوف المزرعة وتاريخ الحصاد والشهادات. جرب: TB-AJ-2611</p>
-  <form id="tf"><input id="code" value="TB-AJ-2611" aria-label="Batch code"><button class="btn" data-t="look">تحقق</button></form>
-  <div class="tcard" id="tres"></div>
+<section id="trace" class="trace alt"><div class="wrap">
+  <div>
+    <div class="eyebrow" data-t="tey">الشفافية</div>
+    <h2 data-t="th">تحقق من منشأ أي كرتونة</h2>
+    <p class="lead" data-t="tl">كل كرتونة تحمل كوداً فريداً يربطها بالمزرعة وتاريخ الحصاد والتعبئة والشهادات، لحماية عملائك من التمور المقلدة.</p>
+    <form class="tform" id="tf"><input id="code" value="TB-AJ-2611" aria-label="Batch code" autocomplete="off"><button class="btn dark" data-t="look">تحقق</button></form>
+    <div class="hint"><span data-t="try">أكواد تجريبية:</span> <button type="button" data-code="TB-AJ-2611">TB-AJ-2611</button> <button type="button" data-code="TB-SF-2604">TB-SF-2604</button></div>
+  </div>
+  <div class="cert" id="tres" aria-live="polite"></div>
 </div></section>
 
 <section id="markets"><div class="wrap">
-  <h2 data-t="h2e">أسواقنا المستهدفة</h2>
-  <p class="lead" data-t="le">الأولوية حسب نمو الطلب على التمور السعودية وحجم موسم رمضان.</p>
-  <div class="markets" id="mk"></div>
-  <p class="note" data-t="mnote">مؤشر أولوية داخلي من دراسة السوق، مش بيانات تجارة.</p>
+  <div class="mkt">
+    <svg class="map" viewBox="0 0 640 440" role="img" aria-label="Shipping routes from Jeddah">
+      <rect width="640" height="440" fill="#14301f"/>
+      <g fill="#1d4a30"><path d="M30 140q70-50 150-25t125 70 30 100-70 85-120 15-105-90-10-155z"/><path d="M330 160q55-35 115 0t60 75-45 60-95-12-35-123z"/><path d="M470 265q65-12 115 30t20 95-95 8-50-85z"/></g>
+      <g fill="none" stroke="#e3b960" stroke-width="2.2" class="route"><path d="M140 235Q255 140 385 215"/><path d="M140 235Q240 120 345 170"/><path d="M140 235Q330 140 462 200"/><path d="M140 235Q360 250 525 300"/><path d="M140 235Q400 330 565 355"/></g>
+      <g fill="#e3b960"><circle cx="385" cy="215" r="6"/><circle cx="345" cy="170" r="6"/><circle cx="462" cy="200" r="6"/><circle cx="525" cy="300" r="6"/><circle cx="565" cy="355" r="6"/></g>
+      <circle cx="140" cy="235" r="12" fill="#faf7f0" stroke="#c9973a" stroke-width="4"/>
+      <g font-family="IBM Plex Sans Arabic,sans-serif" font-size="16" font-weight="600" fill="#f3ecda">
+        <text x="140" y="272" text-anchor="middle" data-t="m0">جدة · المدينة</text>
+        <text x="395" y="243" data-t="m1">مومباي</text><text x="300" y="158" data-t="m2">كراتشي</text><text x="472" y="190" data-t="m3">دكا</text>
+        <text x="470" y="330" data-t="m4">كوالالمبور</text><text x="548" y="388" data-t="m5">جاكرتا</text>
+      </g>
+    </svg>
+    <div>
+      <div class="eyebrow" data-t="mey">الأسواق</div>
+      <h2 data-t="mh">نصدّر إلى أسرع الأسواق نمواً</h2>
+      <div class="mlist" id="mk"></div>
+    </div>
+  </div>
 </div></section>
 
+<section id="faq" class="alt"><div class="wrap">
+  <div class="faq">
+    <div style="text-align:center;margin-bottom:24px"><div class="eyebrow" data-t="fey">الأسئلة الشائعة</div><h2 data-t="fh">كل ما يحتاجه المستورد</h2></div>
+    <div id="faqs"></div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <div><h2 data-t="bh">جاهز لطلب عيّنة؟</h2><p data-t="bp">نرسل عينات مجانية للمستوردين المعتمدين خلال 5–7 أيام.</p></div>
+  <a href="#quote" class="btn gold" data-t="bb">اطلب عرض سعر وعيّنة</a>
+</div></div>
+
 <footer><div class="wrap">
-  <div><div class="logo" data-t="brand">طيبة</div><div data-t="ft">المدينة المنورة، المملكة العربية السعودية</div></div>
-  <div><b data-t="fc">تواصل</b><div>sales@taybahdates.example</div><div>+966 5X XXX XXXX</div></div>
-  <div class="note" style="color:#bfb8a4;max-width:22em" data-t="proto">نسخة تجريبية للعرض. لا يتم إرسال أي طلبات حقيقية.</div>
+  <div class="fg">
+    <div><div class="logo"><div><b data-t="brand">طيبة</b></div></div><p style="margin-top:14px;max-width:24em" data-t="fa">مُصدِّر تمور من المدينة المنورة إلى العالم، بجودة موثّقة من المزرعة حتى الميناء.</p></div>
+    <div><h4 data-t="fl1">الشركة</h4><ul><li><a href="#about" data-t="n0">لماذا طيبة</a></li><li><a href="#process" data-t="n2">آلية التصدير</a></li><li><a href="#markets" data-t="n4">الأسواق</a></li></ul></div>
+    <div><h4 data-t="fl2">المنتجات</h4><ul id="flinks"></ul></div>
+    <div><h4 data-t="fl3">تواصل معنا</h4><ul><li>sales@taybahdates.com</li><li dir="ltr" style="text-align:start">+966 5X XXX XXXX</li><li data-t="loc">المدينة المنورة، المملكة العربية السعودية</li></ul></div>
+  </div>
+  <div class="legal"><span>© <span id="yr"></span> <span data-t="brand">طيبة</span> · Taybah Dates</span><span data-t="proto">نسخة تجريبية — لا يتم إرسال الطلبات فعلياً.</span></div>
 </div></footer>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div>
-  <h3 data-t="dt">تم تجهيز طلبك</h3>
-  <p data-t="dp">في النسخة الحقيقية الطلب بيوصل لفريق المبيعات. ده ملخصه:</p>
+<a class="wa" href="#quote" aria-label="WhatsApp"><svg width="30" height="30"><use href="#i-wa"/></svg></a>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div>
+  <h3 id="dt" data-t="dt">تم تجهيز طلبك</h3>
+  <p style="color:var(--mute)" data-t="dp">سيتواصل معك فريق المبيعات خلال 24 ساعة عمل. ملخص الطلب:</p>
   <pre id="sum"></pre>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copy" data-t="cp">نسخ الملخص</button><button class="ghost" id="close" data-t="cl">إغلاق</button></div>
+  <div class="acts"><button class="btn gold" id="copy" data-t="cp">نسخ الملخص</button><button class="btn line" id="close" data-t="cl">إغلاق</button></div>
 </div></div>
 
 <script>
 {
-const T={brand:["طيبة","Taybah"],tag:["تمور المدينة المنورة للتصدير","Madinah dates for export"],n1:["الأصناف","Varieties"],n2:["عرض سعر","Get a quote"],n3:["تتبع المنشأ","Trace origin"],n4:["الأسواق","Markets"],
-h1:["تمور المدينة المنورة، من المزرعة لمينائك مباشرة","Madinah dates, from the farm straight to your port"],
-hp:["عجوة وصفاوي وسكري بشهادة منشأ وكود تتبع على كل كرتونة. جملة للمستوردين في الهند وباكستان وبنجلاديش وماليزيا وإندونيسيا.","Ajwa, Safawi and Sukkari with a certificate of origin and a trace code on every carton. Wholesale for importers in India, Pakistan, Bangladesh, Malaysia and Indonesia."],
-c1:["احسب عرض سعر","Build a quote"],c2:["شوف الأصناف","See varieties"],s1:["مليار ريال صادرات تمور سعودية 2025","billion SAR Saudi date exports, 2025"],s2:["نمو الصادرات للهند 2025","growth in exports to India, 2025"],s3:["دولة مستوردة","importing countries"],
-m0:["المدينة المنورة","Madinah"],m1:["مومباي","Mumbai"],m2:["كراتشي","Karachi"],m3:["دكا","Dhaka"],m4:["كوالالمبور","Kuala Lumpur"],m5:["جاكرتا","Jakarta"],m6:["لندن","London"],
-h2a:["الأصناف المتاحة للتصدير","Varieties available for export"],la:["كل الأصناف من مزارع منطقة المدينة المنورة، معبأة في مصانع معتمدة. الأسعار FOB جدة للكيلو، للجملة.","All from farms in the Madinah region, packed in certified factories. Wholesale prices per kg, FOB Jeddah."],sample:["الأسعار في النسخة التجريبية أمثلة للعرض فقط.","Prices in this prototype are sample figures."],
-h2b:["احسب عرض سعر مبدئي","Build an instant quote"],lb:["اختار الصنف والكمية والتغليف وميناء الوصول، والسعر بيتحسب فوراً. الخصم بيزيد مع الكمية.","Pick variety, quantity, packaging and port; the price updates instantly. Discounts grow with volume."],
-f1:["الصنف","Variety"],f2:["الكمية (كجم)","Quantity (kg)"],f3:["التغليف","Packaging"],f4:["ميناء الوصول","Destination port"],f5:["شرط التسليم","Incoterm"],f6:["اسم الشركة","Company"],f7:["البريد أو واتساب","Email or WhatsApp"],f8:["ملاحظات","Notes"],send:["اطلب عرض السعر النهائي","Request final quote"],est:["الإجمالي التقديري","Estimated total"],
-h2c:["إزاي بنشتغل","How it works"],p1:["طلب عرض سعر","Request a quote"],p1d:["خلال 24 ساعة بنرد بالسعر وصور العينة.","We reply within 24 hours with pricing and sample photos."],p2:["عينة وتعاقد","Sample and contract"],p2d:["عينة بالبريد السريع، ثم عقد ودفعة مقدمة 30% أو اعتماد مستندي.","Courier sample, then a contract with 30% advance or a letter of credit."],p3:["فحص وتعبئة","Inspection and packing"],p3d:["فحص رطوبة وجودة، شهادة منشأ وصحة نباتية وحلال.","Moisture and quality checks; origin, phytosanitary and halal certificates."],p4:["شحن مبرد","Reefer shipping"],p4d:["حاوية مبردة من ميناء جدة الإسلامي مع تتبع للشحنة.","Refrigerated container from Jeddah Islamic Port, tracked end to end."],
-h2d:["تتبع منشأ الكرتونة","Trace a carton's origin"],ld:["كل كرتونة عليها كود. اكتب الكود وشوف المزرعة وتاريخ الحصاد والشهادات. جرب: TB-AJ-2611","Every carton carries a code. Enter it to see the farm, harvest date and certificates. Try: TB-AJ-2611"],look:["تحقق","Verify"],
-h2e:["أسواقنا المستهدفة","Our target markets"],le:["الأولوية حسب نمو الطلب على التمور السعودية وحجم موسم رمضان.","Ranked by growth in demand for Saudi dates and Ramadan season size."],mnote:["مؤشر أولوية داخلي من دراسة السوق، مش بيانات تجارة.","Internal priority score from our market study, not trade data."],
-ft:["المدينة المنورة، المملكة العربية السعودية","Madinah, Saudi Arabia"],fc:["تواصل","Contact"],proto:["نسخة تجريبية للعرض. لا يتم إرسال أي طلبات حقيقية.","Prototype for demonstration. No real orders are sent."],
-dt:["تم تجهيز طلبك","Your request is ready"],dp:["في النسخة الحقيقية الطلب بيوصل لفريق المبيعات. ده ملخصه:","In the live version this goes to our sales team. Summary:"],cp:["نسخ الملخص","Copy summary"],cl:["إغلاق","Close"],copied:["اتنسخ","Copied"]};
-const P=[{id:"ajwa",n:["عجوة المدينة","Ajwa Al Madinah"],p:16,c:"#2a1a12",d:["أشهر تمر المدينة، طري وغامق، مطلوب للهدايا","Madinah's signature date, soft and dark, a gifting favourite"],t:["هدايا","رمضان"],te:["Gifting","Ramadan"]},
-{id:"safawi",n:["صفاوي (كلمي)","Safawi (Kalmi)"],p:7.5,c:"#3b2216",d:["الأكثر طلباً في الهند باسم كلمي","Best seller in India, known as Kalmi"],t:["الهند","جملة"],te:["India","Bulk"]},
-{id:"sukkari",n:["سكري","Sukkari"],p:6.5,c:"#b77a35",d:["ذهبي وحلو جداً، سعر منافس","Golden and very sweet, competitive price"],t:["سوبر ماركت"],te:["Retail"]},
-{id:"anbara",n:["عنبرة","Anbara"],p:15,c:"#5a3220",d:["حبة كبيرة فاخرة من المدينة","Large premium date from Madinah"],t:["فاخر"],te:["Premium"]},
-{id:"medjool",n:["مجدول","Medjool"],p:12,c:"#6b3a1f",d:["حجم كبير، مطلوب في أوروبا وماليزيا","Jumbo size, popular in Europe and Malaysia"],t:["أوروبا","ماليزيا"],te:["Europe","Malaysia"]},
-{id:"rabia",n:["ربيعة","Rabia"],p:5.5,c:"#8a4e28",d:["اقتصادي للأسواق الحساسة للسعر","Value option for price-sensitive markets"],t:["بنجلاديش"],te:["Bangladesh"]}];
-const PK=[{id:"bulk",n:["كرتون جملة 5 كجم","Bulk carton 5 kg"],a:0},{id:"box1",n:["علبة 1 كجم","1 kg retail box"],a:.8},{id:"gift",n:["علبة هدايا 500 جم","500 g gift box"],a:2.5}];
-const PT=[{id:"nsa",n:["نافا شيفا، الهند","Nhava Sheva, India"],f:.45},{id:"mun",n:["موندرا، الهند","Mundra, India"],f:.42},{id:"khi",n:["كراتشي، باكستان","Karachi, Pakistan"],f:.4},{id:"ctg",n:["شيتاغونغ، بنجلاديش","Chittagong, Bangladesh"],f:.55},{id:"pkl",n:["بورت كلانج، ماليزيا","Port Klang, Malaysia"],f:.6},{id:"jkt",n:["تانجونج بريوك، إندونيسيا","Tanjung Priok, Indonesia"],f:.65},{id:"lgw",n:["لندن جيتواي، بريطانيا","London Gateway, UK"],f:1.1}];
-const MK=[["الهند","India",95],["ماليزيا","Malaysia",80],["إندونيسيا","Indonesia",75],["بنجلاديش","Bangladesh",65],["باكستان","Pakistan",45],["بريطانيا وأوروبا","UK and Europe",40]];
-const TR={"TB-AJ-2611":{v:0,farm:["مزارع قباء، المدينة المنورة","Quba farms, Madinah"],h:"2026-08-14",pk:"2026-09-02",cert:["منشأ، صحة نباتية، حلال","Origin, phytosanitary, halal"]},"TB-SF-2604":{v:1,farm:["العوالي، المدينة المنورة","Al-Awali, Madinah"],h:"2026-08-20",pk:"2026-09-10",cert:["منشأ، صحة نباتية","Origin, phytosanitary"]}};
-let L=0,inc="cif";
+const T={brand:["طيبة","Taybah"],tag:["تمور المدينة المنورة · للتصدير","Madinah dates · Export"],loc:["المدينة المنورة، المملكة العربية السعودية","Madinah, Saudi Arabia"],hours:["الأحد – الخميس · 9 ص – 6 م (توقيت السعودية)","Sun – Thu · 9am – 6pm (KSA)"],
+n0:["لماذا طيبة","Why Taybah"],n1:["الأصناف","Varieties"],n2:["آلية التصدير","How we export"],n3:["التحقق من المنشأ","Verify origin"],n4:["الأسواق","Markets"],n5:["الأسئلة الشائعة","FAQ"],nq:["اطلب عرض سعر","Request a quote"],
+hey:["مُصدِّر مباشر من المنشأ","Direct exporter from origin"],h1a:["تمور المدينة المنورة","Madinah dates,"],h1b:["من المزرعة إلى مينائك","from farm to your port"],
+hp:["نورّد العجوة والصفاوي والسكري والعنبرة بالجملة للمستوردين وسلاسل التجزئة في جنوب وجنوب شرق آسيا، مع شهادة منشأ وكود تتبع على كل كرتونة.","We supply Ajwa, Safawi, Sukkari and Anbara wholesale to importers and retail chains across South and Southeast Asia, with a certificate of origin and a trace code on every carton."],
+c1:["احسب عرض سعر فوري","Get an instant quote"],c2:["تصفح الأصناف","Browse varieties"],k1v:["1.94 مليار","SAR 1.94B"],k1:["ريال صادرات التمور السعودية 2025","Saudi date exports, 2025"],k2:["نمو الصادرات إلى الهند 2025","export growth to India, 2025"],k3:["دولة تستورد التمور السعودية","countries import Saudi dates"],
+artA:["TB-AJ-2611","TB-AJ-2611"],artB:["منشأ موثّق · قباء","Verified origin · Quba"],
+t1:["شهادة منشأ من غرفة المدينة","Madinah Chamber certificate of origin"],t2:["شهادة صحة نباتية","Phytosanitary certificate"],t3:["شهادة حلال","Halal certificate"],t4:["شحن مبرد 0–5°م","Reefer shipping 0–5°C"],t5:["كود تتبع لكل كرتونة","Trace code on every carton"],
+aey:["لماذا طيبة","Why Taybah"],ah:["شريك تصدير تعتمد عليه","An export partner you can rely on"],al:["نعمل مباشرة مع مصانع ومزارع معتمدة في منطقة المدينة المنورة، ونتولى الجودة والمستندات والشحن حتى ميناء الوصول.","We work directly with certified factories and farms in the Madinah region, and handle quality, documents and shipping to your port."],
+cey:["الكتالوج","Catalog"],ch:["الأصناف المتاحة للتصدير","Varieties available for export"],sample:["الأسعار المعروضة استرشادية بالدولار للكيلو (FOB جدة) وتخضع للتأكيد حسب الموسم والكمية.","Prices are indicative in USD per kg (FOB Jeddah) and are confirmed by season and volume."],
+qey:["عرض سعر فوري","Instant quote"],qh:["احسب تكلفة شحنتك","Price your shipment"],ql:["اختر الصنف والكمية والتغليف وميناء الوصول. يتم احتساب خصم الكمية والشحن والتأمين تلقائياً.","Choose variety, quantity, packaging and port. Volume discount, freight and insurance are calculated automatically."],
+f1:["الصنف","Variety"],f2:["الكمية (كجم)","Quantity (kg)"],f3:["التغليف","Packaging"],f4:["ميناء الوصول","Destination port"],f5:["شرط التسليم","Incoterm"],fobd:["جدة","Jeddah"],cifd:["ميناء الوصول","Your port"],f6:["اسم الشركة","Company name"],f7:["البريد الإلكتروني أو واتساب","Email or WhatsApp"],f8:["ملاحظات","Notes"],send:["إرسال طلب عرض السعر","Send quote request"],est:["الإجمالي التقديري","Estimated total"],qnote:["تقدير مبدئي. يصدر عرض السعر النهائي خلال 24 ساعة عمل.","Preliminary estimate. Final quotation within 24 business hours."],
+pey:["آلية التصدير","How we export"],ph:["من الطلب إلى التسليم في أربع خطوات","From inquiry to delivery in four steps"],pl:["مدة الشحن البحري من جدة إلى موانئ الهند 10–14 يوماً تقريباً.","Sea transit from Jeddah to Indian ports is about 10–14 days."],
+tey:["الشفافية","Transparency"],th:["تحقق من منشأ أي كرتونة","Verify any carton's origin"],tl:["كل كرتونة تحمل كوداً فريداً يربطها بالمزرعة وتاريخ الحصاد والتعبئة والشهادات، لحماية عملائك من التمور المقلدة.","Every carton carries a unique code linking it to the farm, harvest and packing dates and certificates, protecting your customers from counterfeit dates."],look:["تحقق","Verify"],try:["أكواد تجريبية:","Sample codes:"],
+mey:["الأسواق","Markets"],mh:["نصدّر إلى أسرع الأسواق نمواً","Serving the fastest-growing markets"],m0:["جدة · المدينة","Jeddah · Madinah"],m1:["مومباي","Mumbai"],m2:["كراتشي","Karachi"],m3:["دكا","Dhaka"],m4:["كوالالمبور","Kuala Lumpur"],m5:["جاكرتا","Jakarta"],
+fey:["الأسئلة الشائعة","FAQ"],fh:["كل ما يحتاجه المستورد","What importers ask us"],bh:["جاهز لطلب عيّنة؟","Ready for a sample?"],bp:["نرسل عينات مجانية للمستوردين المعتمدين خلال 5–7 أيام.","Free samples for qualified importers within 5–7 days."],bb:["اطلب عرض سعر وعيّنة","Request quote & sample"],
+fa:["مُصدِّر تمور من المدينة المنورة إلى العالم، بجودة موثّقة من المزرعة حتى الميناء.","Exporting Madinah dates worldwide, with verified quality from farm to port."],fl1:["الشركة","Company"],fl2:["المنتجات","Products"],fl3:["تواصل معنا","Contact"],proto:["نسخة تجريبية — لا يتم إرسال الطلبات فعلياً.","Prototype — requests are not actually sent."],
+dt:["تم تجهيز طلبك","Your request is ready"],dp:["سيتواصل معك فريق المبيعات خلال 24 ساعة عمل. ملخص الطلب:","Our sales team will contact you within 24 business hours. Summary:"],cp:["نسخ الملخص","Copy summary"],cl:["إغلاق","Close"],copied:["تم النسخ","Copied"]};
+
+const F=[["i-doc",["مستندات كاملة","Complete documents"],["شهادة المنشأ والصحة النباتية والحلال وتحليل المختبر مع كل شحنة.","Origin, phytosanitary, halal and lab analysis with every shipment."]],
+["i-snow",["سلسلة تبريد متصلة","Unbroken cold chain"],["تخزين مبرد وحاويات 0–5°م من المصنع حتى ميناء الوصول.","Cold storage and 0–5°C reefers from factory to destination port."]],
+["i-box",["تغليف بعلامتك","Private label"],["كرتون جملة، علب تجزئة، وعلب هدايا بعلامتك التجارية.","Bulk cartons, retail boxes and gift packs under your brand."]],
+["i-qr",["منشأ قابل للتحقق","Verifiable origin"],["كود فريد لكل كرتونة يثبت أنها من المدينة المنورة.","A unique code on every carton proves it comes from Madinah."]]];
+
+const P=[{id:"ajwa",cat:"premium",n:["عجوة المدينة","Madinah Ajwa"],p:16,c:["#3a1e12","#1c0d07"],sz:[.82,1.05],d:["التمر الأشهر في المدينة. طري وغامق، الأكثر طلباً للهدايا وموسم رمضان.","Madinah's signature date. Soft and dark, the top choice for gifting and Ramadan."],b:["الأكثر طلباً","Best seller"],sp:[["الحجم","Size","متوسط","Medium"],["القوام","Texture","طري","Soft"],["الصلاحية","Shelf life","12 شهر","12 mo"]]},
+{id:"safawi",cat:"bulk",n:["صفاوي (كلمي)","Safawi (Kalmi)"],p:7.5,c:["#4a2616","#24110a"],sz:[.75,1.1],d:["يُعرف في الهند باسم «كلمي». طويل وغامق، مناسب للجملة والتجزئة.","Known in India as Kalmi. Long and dark, ideal for bulk and retail."],b:["الهند","India"],sp:[["الحجم","Size","متوسط","Medium"],["القوام","Texture","نصف جاف","Semi-dry"],["الصلاحية","Shelf life","12 شهر","12 mo"]]},
+{id:"sukkari",cat:"bulk",n:["سكري","Sukkari"],p:6.5,c:["#c98b3e","#8a5520"],sz:[.95,.95],d:["ذهبي اللون وحلو جداً. خيار ممتاز للسوبر ماركت بسعر منافس.","Golden and very sweet. A strong supermarket option at a competitive price."],b:["سعر منافس","Value"],sp:[["الحجم","Size","كبير","Large"],["القوام","Texture","طري","Soft"],["الصلاحية","Shelf life","12 شهر","12 mo"]]},
+{id:"anbara",cat:"premium",n:["عنبرة","Anbara"],p:15,c:["#6b3a1f","#3b1f10"],sz:[1,1.2],d:["حبة كبيرة فاخرة من المدينة بنواة صغيرة، للأسواق الراقية والهدايا.","A large premium Madinah date with a small seed, for upscale retail and gifts."],b:["فاخر","Premium"],sp:[["الحجم","Size","كبير جداً","Jumbo"],["القوام","Texture","طري","Soft"],["الصلاحية","Shelf life","12 شهر","12 mo"]]},
+{id:"medjool",cat:"premium",n:["مجدول","Medjool"],p:12,c:["#7a4424","#43220f"],sz:[1.05,1.15],d:["حجم كبير وقوام كراميلي. مطلوب في ماليزيا وأوروبا.","Large with a caramel texture. Popular in Malaysia and Europe."],b:["ماليزيا","Malaysia"],sp:[["الحجم","Size","كبير جداً","Jumbo"],["القوام","Texture","طري","Soft"],["الصلاحية","Shelf life","12 شهر","12 mo"]]},
+{id:"rabia",cat:"bulk",n:["ربيعة","Rabia"],p:5.5,c:["#94552c","#5a3017"],sz:[.8,.95],d:["خيار اقتصادي للأسواق الحساسة للسعر مثل بنجلاديش.","An economical option for price-sensitive markets such as Bangladesh."],b:["اقتصادي","Economy"],sp:[["الحجم","Size","صغير","Small"],["القوام","Texture","نصف جاف","Semi-dry"],["الصلاحية","Shelf life","12 شهر","12 mo"]]}];
+const CATS=[["all",["الكل","All"]],["premium",["فاخر","Premium"]],["bulk",["جملة","Bulk"]]];
+const PK=[{id:"bulk",n:["كرتون جملة 5 كجم","Bulk carton 5 kg"],a:0},{id:"box1",n:["علبة تجزئة 1 كجم","Retail box 1 kg"],a:.8},{id:"gift",n:["علبة هدايا 500 جم","Gift box 500 g"],a:2.5}];
+const PT=[{id:"nsa",n:["نافا شيفا، الهند","Nhava Sheva, India"],f:.45,d:"12–14"},{id:"mun",n:["موندرا، الهند","Mundra, India"],f:.42,d:"10–12"},{id:"khi",n:["كراتشي، باكستان","Karachi, Pakistan"],f:.4,d:"8–10"},{id:"ctg",n:["شيتاغونغ، بنجلاديش","Chittagong, Bangladesh"],f:.55,d:"18–22"},{id:"pkl",n:["بورت كلانج، ماليزيا","Port Klang, Malaysia"],f:.6,d:"14–18"},{id:"jkt",n:["تانجونج بريوك، إندونيسيا","Tanjung Priok, Indonesia"],f:.65,d:"18–22"}];
+const ST=[[["طلب عرض السعر","Request a quote"],["نرد خلال 24 ساعة بالأسعار والمواصفات وصور العينات.","We reply within 24 hours with pricing, specs and sample photos."]],
+[["العيّنة والتعاقد","Sample & contract"],["عينة بالبريد السريع، ثم عقد بدفعة مقدمة 30% أو اعتماد مستندي.","Courier sample, then a contract with 30% advance or a letter of credit."]],
+[["الفحص والتعبئة","Inspection & packing"],["فحص الرطوبة والجودة وإصدار شهادات المنشأ والصحة النباتية والحلال.","Moisture and quality checks; origin, phytosanitary and halal certificates issued."]],
+[["الشحن والتسليم","Shipping & delivery"],["حاوية مبردة من ميناء جدة الإسلامي مع تتبع الشحنة حتى ميناء الوصول.","Reefer container from Jeddah Islamic Port, tracked to your port."]]];
+const MK=[["الهند","India",["مومباي، دلهي، حيدر أباد","Mumbai, Delhi, Hyderabad"],["نافا شيفا · موندرا","Nhava Sheva · Mundra"]],["ماليزيا","Malaysia",["كوالالمبور، جوهور","Kuala Lumpur, Johor"],["بورت كلانج","Port Klang"]],["إندونيسيا","Indonesia",["جاكرتا، سورابايا","Jakarta, Surabaya"],["تانجونج بريوك","Tanjung Priok"]],["بنجلاديش","Bangladesh",["دكا، شيتاغونغ","Dhaka, Chittagong"],["شيتاغونغ","Chittagong"]],["باكستان","Pakistan",["كراتشي، لاهور","Karachi, Lahore"],["كراتشي","Karachi"]]];
+const FQ=[[["ما الحد الأدنى للطلب؟","What is the minimum order?"],["الحد الأدنى للجملة 1 طن في شحنة مجمّعة، أو حاوية 20 قدم مبردة (8–10 أطنان). علب الهدايا من 200 علبة.","Wholesale starts at 1 tonne in a consolidated shipment, or a 20 ft reefer (8–10 tonnes). Gift boxes from 200 units."]],
+[["ما شروط الدفع؟","What are the payment terms?"],["دفعة مقدمة 30% والباقي مقابل المستندات، أو اعتماد مستندي غير قابل للإلغاء.","30% advance and the balance against documents, or an irrevocable letter of credit."]],
+[["ما المستندات التي ترافق الشحنة؟","Which documents come with the shipment?"],["الفاتورة التجارية، قائمة التعبئة، شهادة المنشأ، شهادة الصحة النباتية، شهادة الحلال، بوليصة الشحن، وشهادة التأمين في CIF.","Commercial invoice, packing list, certificate of origin, phytosanitary and halal certificates, bill of lading, and insurance certificate under CIF."]],
+[["هل تدعمون العلامة الخاصة؟","Do you offer private label?"],["نعم، نعبّئ بعلامتك التجارية ومتطلبات الملصق في بلدك، مثل بيانات FSSAI في الهند، بدءاً من 5 أطنان.","Yes. We pack under your brand with your country's labelling, such as FSSAI details for India, from 5 tonnes."]],
+[["متى أطلب لموسم رمضان؟","When should I order for Ramadan?"],["ننصح بالطلب قبل رمضان بـ 10–12 أسبوعاً لضمان الشحن والتخليص في الوقت المناسب.","We recommend ordering 10–12 weeks before Ramadan to allow for shipping and clearance."]]];
+const TR={"TB-AJ-2611":{v:0,farm:["مزارع قباء، المدينة المنورة","Quba farms, Madinah"],h:"2026-08-14",pk:"2026-09-02",lot:"AJ-26-0418",cert:["منشأ · صحة نباتية · حلال","Origin · Phytosanitary · Halal"]},"TB-SF-2604":{v:1,farm:["العوالي، المدينة المنورة","Al-Awali, Madinah"],h:"2026-08-20",pk:"2026-09-10",lot:"SF-26-0233",cert:["منشأ · صحة نباتية","Origin · Phytosanitary"]}};
+
+let L=0,inc="cif",cat="all";
 try{if(localStorage.getItem("tb-lang")==="en")L=1}catch(e){}
 const $=i=>document.getElementById(i);
-const fmt=n=>new Intl.NumberFormat(L?"en-US":"ar-EG",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
-const fmt2=n=>new Intl.NumberFormat(L?"en-US":"ar-EG",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(n);
-const art=c=>`<svg viewBox="0 0 240 120" aria-hidden="true"><path d="M120 120V40" stroke="#6b8a4a" stroke-width="4"/><path d="M120 40c-30-20-60-14-70-4 25-4 45 0 70 4zm0 0c30-20 60-14 70-4-25-4-45 0-70 4zm0 0c-8-22-28-32-42-32 12 10 26 20 42 32zm0 0c8-22 28-32 42-32-12 10-26 20-42 32z" fill="#6b8a4a"/>${[0,1,2,3,4,5,6].map(i=>`<ellipse cx="${100+(i%4)*13}" cy="${58+Math.floor(i/4)*16}" rx="7" ry="10" fill="${c}"/>`).join("")}</svg>`;
-function opts(){
-  const keep=[$("variety").value,$("pack").value,$("port").value];
+const nf=(n,d)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:d}).format(n);
+const art=p=>{const[a,b]=p.c,[w,h]=p.sz,g="g"+p.id;let s="";for(let i=0;i<9;i++){const x=46+(i%5)*44+(i>4?22:0),y=i>4?62:96,rx=15*w,ry=21*h;s+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${g})" transform="rotate(${(i*23)%30-15} ${x} ${y})"/><ellipse cx="${x-rx*.35}" cy="${y-ry*.4}" rx="${rx*.3}" ry="${ry*.25}" fill="#fff" opacity=".22"/>`}
+return `<svg viewBox="0 0 280 150" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="280" height="150" fill="#efe3c8"/><path d="M0 150V120q140-24 280 0v30z" fill="#e2d1ac"/>${s}</svg>`};
+function opts(){const k=[$("variety").value,$("pack").value,$("port").value];
   $("variety").innerHTML=P.map(p=>`<option value="${p.id}">${p.n[L]}</option>`).join("");
   $("pack").innerHTML=PK.map(p=>`<option value="${p.id}">${p.n[L]}</option>`).join("");
   $("port").innerHTML=PT.map(p=>`<option value="${p.id}">${p.n[L]}</option>`).join("");
-  [["variety",0],["pack",1],["port",2]].forEach(([i,k])=>{if(keep[k])$(i).value=keep[k]});
+  if(k[0]){$("variety").value=k[0];$("pack").value=k[1];$("port").value=k[2]}}
+function prods(){
+  $("filters").innerHTML=CATS.map(([id,n])=>`<button class="chip" data-cat="${id}" aria-pressed="${cat===id}">${n[L]}</button>`).join("");
+  $("prods").innerHTML=P.filter(p=>cat==="all"||p.cat===cat).map(p=>`<article class="prod">${art(p)}<div class="bd"><div class="meta"><h3 style="margin:0">${p.n[L]}</h3><span class="badge">${p.b[L]}</span></div><p>${p.d[L]}</p><div class="specs">${p.sp.map(s=>`<div><span>${s[L]}</span>${s[2+L]}</div>`).join("")}</div><div class="ft"><div class="price">${nf(p.p,2)} <small>/ ${L?"kg":"كجم"}</small></div><button class="add" data-pick="${p.id}">${L?"Quote":"عرض سعر"}</button></div></div></article>`).join("");
 }
 function render(){
-  document.documentElement.lang=L?"en":"ar";document.documentElement.dir=L?"ltr":"rtl";
+  const h=document.documentElement;h.lang=L?"en":"ar";h.dir=L?"ltr":"rtl";
   document.querySelectorAll("[data-t]").forEach(e=>{const v=T[e.dataset.t];if(v)e.textContent=v[L]});
   $("lang").textContent=L?"العربية":"English";
-  $("prods").innerHTML=P.map(p=>`<article class="card">${art(p.c)}<h3>${p.n[L]}</h3><div>${p.d[L]}</div><div>${(L?p.te:p.t).map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="price">${fmt2(p.p)} <small>${L?"/ kg FOB":"/ كجم FOB"}</small></div><button class="ghost" data-pick="${p.id}">${L?"Add to quote":"أضف لعرض السعر"}</button></article>`).join("");
-  $("mk").innerHTML=MK.map(m=>`<div class="mk"><b>${m[L]}</b><div class="b" style="width:${m[2]}%"></div><span>${m[2]}/100</span></div>`).join("");
-  opts();calc();trace();
+  $("feats").innerHTML=F.map(f=>`<div class="feat"><svg class="ic"><use href="#${f[0]}"/></svg><h3>${f[1][L]}</h3><p>${f[2][L]}</p></div>`).join("");
+  $("steps").innerHTML=ST.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0][L]}</h3><p>${s[1][L]}</p></div>`).join("");
+  $("mk").innerHTML=MK.map((m,i)=>`<div class="mi"><i>${String(i+1).padStart(2,"0")}</i><div><b>${m[L]}</b><small>${m[2][L]}</small></div><div class="pt">${m[3][L]}</div></div>`).join("");
+  $("faqs").innerHTML=FQ.map(q=>`<details><summary>${q[0][L]}</summary><p>${q[1][L]}</p></details>`).join("");
+  $("flinks").innerHTML=P.slice(0,4).map(p=>`<li><a href="#catalog">${p.n[L]}</a></li>`).join("");
+  prods();opts();calc();trace();
 }
 function calc(){
   const p=P.find(x=>x.id===$("variety").value)||P[0],k=PK.find(x=>x.id===$("pack").value)||PK[0],t=PT.find(x=>x.id===$("port").value)||PT[0];
-  const q=Math.max(0,+$("qty").value||0);
-  const d=q>=10000?.12:q>=5000?.08:q>=1000?.05:0;
+  const q=Math.max(0,+$("qty").value||0),d=q>=10000?.12:q>=5000?.08:q>=1000?.05:0;
   const goods=q*(p.p+k.a)*(1-d),fr=inc==="cif"?q*t.f:0,ins=inc==="cif"?goods*.005:0,docs=q?350:0,tot=goods+fr+ins+docs;
-  $("total").textContent=q?fmt(tot):"—";
-  $("perkg").textContent=q?`${fmt2(tot/q)} ${L?"per kg":"للكيلو"} · ${inc.toUpperCase()} ${t.n[L]}`:"";
+  $("total").textContent=q?nf(tot,0):"—";
+  $("perkg").textContent=q?`${nf(tot/q,2)} ${L?"per kg":"للكيلو"} · ${inc.toUpperCase()} ${inc==="cif"?t.n[L]:(L?"Jeddah":"جدة")}${inc==="cif"?` · ${t.d} ${L?"days":"يوم"}`:""}`:"";
   $("disc").style.width=(d/.12*100)+"%";
-  $("dnote").textContent=L?`Volume discount ${d*100}% · 5% from 1 t, 8% from 5 t, 12% from 10 t`:`خصم الكمية ${d*100}% · ‏5% من 1 طن، 8% من 5 طن، 12% من 10 طن`;
-  const r=[[L?"Dates and packaging":"التمر والتغليف",goods],[L?"Reefer freight":"شحن مبرد",fr],[L?"Insurance":"تأمين",ins],[L?"Certificates and documents":"الشهادات والمستندات",docs]];
-  $("rows").innerHTML=r.filter(x=>x[1]>0||x===r[3]).map(x=>`<div class="row"><span>${x[0]}</span><b>${fmt(x[1])}</b></div>`).join("")+`<p class="note" style="color:#f4e3cc">${L?"Sample rates for the prototype. Final price confirmed after inquiry.":"أسعار تجريبية. السعر النهائي بيتأكد بعد الطلب."}</p>`;
-  return {p,k,t,q,tot};
+  $("dnote").textContent=L?`Volume discount ${d*100}% · 5% from 1 t · 8% from 5 t · 12% from 10 t`:`خصم الكمية ${d*100}% · 5% من 1 طن · 8% من 5 طن · 12% من 10 طن`;
+  const r=[[L?"Dates & packaging":"التمور والتغليف",goods],[L?"Reefer freight":"الشحن المبرد",fr],[L?"Marine insurance":"التأمين البحري",ins],[L?"Certificates & documents":"الشهادات والمستندات",docs]];
+  $("rows").innerHTML=r.filter((x,i)=>x[1]>0||i===3).map(x=>`<div class="row"><span>${x[0]}</span><b>${nf(x[1],0)}</b></div>`).join("");
+  return{p,k,t,q,tot};
 }
 function trace(){
   const c=$("code").value.trim().toUpperCase(),x=TR[c];
-  if(!x){$("tres").innerHTML=`<div>${L?"Code not found. Try TB-AJ-2611 or TB-SF-2604.":"الكود مش موجود. جرب TB-AJ-2611 أو TB-SF-2604."}</div>`;return}
-  const f=[[L?"Variety":"الصنف",P[x.v].n[L]],[L?"Farm":"المزرعة",x.farm[L]],[L?"Harvested":"الحصاد",x.h],[L?"Packed":"التعبئة",x.pk],[L?"Certificates":"الشهادات",x.cert[L]],[L?"Status":"الحالة",L?"Verified origin":"منشأ موثق"]];
-  $("tres").innerHTML=f.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+  if(!x){$("tres").innerHTML=`<div class="hd"><b>${c||"—"}</b><span class="ok bad">${L?"Not found":"غير موجود"}</span></div><p style="color:var(--mute);margin:0">${L?"Check the code printed on the carton label and try again.":"تأكد من الكود المطبوع على ملصق الكرتونة وحاول مرة أخرى."}</p>`;return}
+  const f=[[L?"Variety":"الصنف",P[x.v].n[L]],[L?"Farm":"المزرعة",x.farm[L]],[L?"Harvest date":"تاريخ الحصاد",x.h],[L?"Packing date":"تاريخ التعبئة",x.pk],[L?"Lot number":"رقم الدفعة",x.lot],[L?"Certificates":"الشهادات",x.cert[L]]];
+  $("tres").innerHTML=`<div class="hd"><div><span style="font-size:13px;color:var(--mute)">${L?"Carton code":"كود الكرتونة"}</span><br><b style="font-family:ui-monospace,monospace;font-size:20px;letter-spacing:.05em">${c}</b></div><span class="ok"><svg class="ic" style="color:currentColor;width:18px;height:18px"><use href="#i-shield"/></svg>${L?"Verified origin":"منشأ موثّق"}</span></div><div class="cg">${f.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`;
 }
 function setInc(v){inc=v;$("fob").setAttribute("aria-pressed",v==="fob");$("cif").setAttribute("aria-pressed",v==="cif");calc()}
+const nav=document.querySelector("nav");
+$("mb").onclick=()=>{const o=nav.classList.toggle("open");$("mb").setAttribute("aria-expanded",o)};
+$("menu").addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("open");$("mb").setAttribute("aria-expanded",false)}});
 $("lang").onclick=()=>{L=1-L;try{localStorage.setItem("tb-lang",L?"en":"ar")}catch(e){}render()};
 ["variety","pack","port","qty"].forEach(i=>$(i).addEventListener("input",calc));
 $("fob").onclick=()=>setInc("fob");$("cif").onclick=()=>setInc("cif");
-$("prods").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;$("variety").value=b.dataset.pick;calc();$("quote").scrollIntoView({behavior:"smooth"})});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;prods()}});
+$("prods").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;$("variety").value=b.dataset.pick;calc();$("quote").scrollIntoView()});
 $("tf").addEventListener("submit",e=>{e.preventDefault();trace()});
+document.querySelector(".hint").addEventListener("click",e=>{const b=e.target.closest("[data-code]");if(b){$("code").value=b.dataset.code;trace()}});
 $("qf").addEventListener("submit",e=>{e.preventDefault();const r=calc();
-  $("sum").textContent=[`${T.f6[L]}: ${$("company").value||"—"}`,`${T.f7[L]}: ${$("contact").value||"—"}`,`${T.f1[L]}: ${r.p.n[L]}`,`${T.f2[L]}: ${r.q}`,`${T.f3[L]}: ${r.k.n[L]}`,`${T.f4[L]}: ${r.t.n[L]} (${inc.toUpperCase()})`,`${T.est[L]}: ${fmt(r.tot)}`,`${T.f8[L]}: ${$("notes").value||"—"}`].join("\n");
-  $("dlg").classList.add("on");$("copy").focus()});
-$("close").onclick=()=>{$("dlg").classList.remove("on");$("qf").reset();setInc("cif")};
+  $("sum").textContent=[[T.f6[L],$("company").value||"—"],[T.f7[L],$("contact").value||"—"],[T.f1[L],r.p.n[L]],[T.f2[L],r.q.toLocaleString("en-US")],[T.f3[L],r.k.n[L]],[T.f4[L],`${r.t.n[L]} (${inc.toUpperCase()})`],[T.est[L],nf(r.tot,0)],[T.f8[L],$("notes").value||"—"]].map(x=>x.join(": ")).join("\n");
+  $("copy").textContent=T.cp[L];$("dlg").classList.add("on");$("copy").focus()});
+const close=()=>{$("dlg").classList.remove("on")};
+$("close").onclick=()=>{close();$("qf").reset();setInc("cif")};
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))close()});
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("sum").textContent);$("copy").textContent=T.copied[L]}catch(e){}};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("dlg").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape"){close();nav.classList.remove("open")}});
+$("yr").textContent=new Date().getFullYear();
 render();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
